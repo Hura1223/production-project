@@ -1,15 +1,29 @@
-import { Link } from "react-router-dom";
-import classes from "./Navbar.module.scss";
+// helper
+import { classNames } from "../../../shared/helpers";
+// ui
+import { AppLink, AppLinkTheme } from "../../../shared/ui/AppLink/AppLink";
+// styles
+import cls from "./Navbar.module.scss";
 
-interface NavbarProps {}
+interface NavbarProps {
+  className?: string;
+}
 
-export const Navbar = ({}: NavbarProps) => {
+export const Navbar = ({ className }: NavbarProps) => {
   return (
-    <div className={classes.Navbar}>
-      <Link to={"/"}>Главная</Link>
-      <Link to={"/about"}>О сайте</Link>
+    <div className={classNames(cls.navbar, {}, [])}>
+      <div className={cls.links}>
+        <AppLink
+          theme={AppLinkTheme.SECONDARY}
+          to={"/"}
+          className={cls.mainLink}
+        >
+          Главная
+        </AppLink>
+        <AppLink to={"/about"} theme={AppLinkTheme.SECONDARY}>
+          О сайте
+        </AppLink>
+      </div>
     </div>
   );
 };
-
-//1:37 12
