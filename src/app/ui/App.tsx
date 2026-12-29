@@ -1,3 +1,5 @@
+// react
+import { Suspense } from "react";
 // routing
 import { AppRouter } from "../providers/router";
 // helper
@@ -14,11 +16,13 @@ export const App = () => {
 
   return (
     <div className={classNames("app", {}, [theme])}>
-      <Navbar />
-      <div className="content-page">
-        <Sidebar />
-        <AppRouter />
-      </div>
+      <Suspense fallback="">
+        <Navbar />
+        <div className="content-page">
+          <Sidebar />
+          <AppRouter />
+        </div>
+      </Suspense>
     </div>
   );
 };

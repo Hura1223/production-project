@@ -3,7 +3,7 @@ import { ButtonHTMLAttributes, FC } from "react";
 // helpers
 import { classNames } from "../../helpers";
 // styles
-import cls from "./Button.module.scss";
+import styles from "./Button.module.scss";
 
 export enum ThemeButton {
   CLEAR = "clear",
@@ -20,9 +20,9 @@ export const Button: FC<ButtonProps> = (props) => {
   return (
     <button
       className={classNames(
-        cls.Button,
-        { [cls[theme as ThemeButton]]: true },
-        [],
+        styles.button,
+        { [styles[theme as ThemeButton]]: true },
+        [className],
       )}
       {...otherProps}
     >
